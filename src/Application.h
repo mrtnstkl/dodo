@@ -13,6 +13,8 @@ namespace dodo
 		GLFWwindow* window_ = nullptr;
 		bool error_ = false;
 
+		float delta;
+
 	public:
 		application() = default;
 		virtual ~application() = default;

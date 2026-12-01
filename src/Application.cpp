@@ -1,6 +1,7 @@
 #include "Application.h"
 
 #include <iostream>
+#include <chrono>
 
 #include "Util.h"
 
@@ -15,8 +16,12 @@ void dodo::application::run()
 	set_callbacks();
 	if (error_) return;
 
+	auto tp_last = std::chrono::steady_clock::now();
 	while (!glfwWindowShouldClose(window_))
 	{
+		const auto tp_now = std::chrono::steady_clock::now();
+		delta = std::chrono::duration<float>(tp_now - tp_last).count();
+		tp_last = tp_now;
 		update();
 		if (error_) return;
 		glfwSwapBuffers(window_);
