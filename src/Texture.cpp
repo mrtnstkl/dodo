@@ -32,6 +32,16 @@ GLuint dodo::texture::handle() const
 	return handle_;
 }
 
+size_t dodo::texture::width() const
+{
+	return width_;
+}
+
+size_t dodo::texture::height() const
+{
+	return height_;
+}
+
 void dodo::texture::bind(int uniform_location, int unit) const
 {
 	glUniform1i(uniform_location, unit);
@@ -51,6 +61,8 @@ dodo::texture dodo::texture::create_tex_image_2d(GLenum target, GLenum internal_
                                                GLenum type, const GLvoid* data)
 {
 	texture texture;
+	texture.width_ = width;
+	texture.height_ = height;
 	texture.target_ = target;
 	glBindTexture(target, texture.handle_);
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -75,6 +87,8 @@ dodo::texture dodo::texture::from_image_file(const char* path, bool flip_vertica
 	int height, width, num_col_ch;
 	stbi_set_flip_vertically_on_load_thread(flip_vertical);
 	auto* data = stbi_load(path, &width, &height, &num_col_ch, 0);
+	texture.width_ = width;
+	texture.height_ = height;
 
 	if (stbi_failure_reason())
 	{

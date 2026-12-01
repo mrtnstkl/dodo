@@ -11,6 +11,8 @@ namespace dodo
 	private:
 		GLuint handle_ = NULL;
 		GLenum target_;
+		size_t width_ = 0;
+		size_t height_ = 0;
 
 	public:
 
@@ -24,6 +26,8 @@ namespace dodo
 		texture& operator=(texture&& other) noexcept;
 
 		GLuint handle() const;
+		size_t width() const;
+		size_t height() const;
 
 		void bind(int uniform_location, int unit = 0) const;
 
