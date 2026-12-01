@@ -44,9 +44,9 @@ namespace dodo
 		void create_buffers();
 
 	protected:
-		GLuint vao_handle_ = NULL;
-		GLuint vbo_handle_ = NULL;
-		GLuint vib_handle_ = NULL;
+		GLuint vao_handle_ = 0;
+		GLuint vbo_handle_ = 0;
+		GLuint vib_handle_ = 0;
 
 		uint32_t vertex_count_ = 0;
 		uint32_t index_count_ = 0;
@@ -195,8 +195,8 @@ namespace dodo
 		void write_buffers() override
 		{
 			glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
-			glBufferData(GL_ARRAY_BUFFER, vertex_count_ * sizeof(Vertex), NULL, GL_STATIC_DRAW);
-			glBindBuffer(GL_ARRAY_BUFFER, NULL);
+			glBufferData(GL_ARRAY_BUFFER, vertex_count_ * sizeof(Vertex), nullptr, GL_STATIC_DRAW);
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 		}
 
 		/**
@@ -207,7 +207,7 @@ namespace dodo
 		{
 			glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
 			glBufferData(GL_ARRAY_BUFFER, vertex_count_ * sizeof(Vertex), data, GL_STATIC_DRAW);
-			glBindBuffer(GL_ARRAY_BUFFER, NULL);
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 		}
 
 		/**
@@ -220,7 +220,7 @@ namespace dodo
 		{
 			glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
 			glBufferSubData(GL_ARRAY_BUFFER, offset, size, data);
-			glBindBuffer(GL_ARRAY_BUFFER, NULL);
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 		}
 	};
 
@@ -362,24 +362,24 @@ namespace dodo
 		}
 
 		/**
-		 * \brief	Allocates and initializes the vertex and index buffers.
-		 * 			This also needs to be called when the vertex or index count of the mesh changes.
-		 * \param vertex_buffer_usage	the expected usage pattern of the vertex buffer. if NULL, no vertex buffer will be allocated
-		 * \param index_buffer_usage	the expected usage pattern of the index buffer. if NULL, no index buffer will be allocated
+		 * \brief	Allocates storage for the vertex and index buffers.
+		 * 			Must also be called when the vertex or index count of the mesh changes.
+		 * \param vertex_buffer_usage	the expected usage pattern of the vertex buffer. if 0, no vertex buffer will be allocated
+		 * \param index_buffer_usage	the expected usage pattern of the index buffer. if 0, no index buffer will be allocated
 		 */
 		virtual void allocate_buffers(GLenum vertex_buffer_usage = GL_STATIC_DRAW, GLenum index_buffer_usage = GL_STATIC_DRAW)
 		{
-			if (vertex_buffer_usage != NULL)
+			if (vertex_buffer_usage != 0)
 			{
 				glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
-				glBufferData(GL_ARRAY_BUFFER, vertex_count_ * sizeof(Vertex), NULL, vertex_buffer_usage);
-				glBindBuffer(GL_ARRAY_BUFFER, NULL);
+				glBufferData(GL_ARRAY_BUFFER, vertex_count_ * sizeof(Vertex), nullptr, vertex_buffer_usage);
+				glBindBuffer(GL_ARRAY_BUFFER, 0);
 			}
-			if (vertex_buffer_usage != NULL)
+			if (index_buffer_usage != 0)
 			{
 				glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib_handle_);
-				glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count_ * sizeof(unsigned int), NULL, vertex_buffer_usage);
-				glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, NULL);
+				glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count_ * sizeof(unsigned int), nullptr, index_buffer_usage);
+				glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 			}
 		}
 
@@ -397,7 +397,7 @@ namespace dodo
 				GLint buffer_size = 0;
 				glGetBufferParameteriv(GL_ARRAY_BUFFER, GL_BUFFER_SIZE, &buffer_size);
 				glBufferSubData(GL_ARRAY_BUFFER, 0, std::min<GLint>(buffer_size, vertex_count_ * sizeof(Vertex)), vertices_.data());
-				glBindBuffer(GL_ARRAY_BUFFER, NULL);
+				glBindBuffer(GL_ARRAY_BUFFER, 0);
 			}
 			if (buffers & buffer_flags::index_buffer)
 			{
@@ -405,7 +405,7 @@ namespace dodo
 				GLint buffer_size = 0;
 				glGetBufferParameteriv(GL_ELEMENT_ARRAY_BUFFER, GL_BUFFER_SIZE, &buffer_size);
 				glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, 0, std::min<GLint>(buffer_size, index_count_ * sizeof(unsigned int)), indices_.data());
-				glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, NULL);
+				glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 			}
 		}
 
@@ -417,12 +417,12 @@ namespace dodo
 			// set VBO data
 			glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
 			glBufferData(GL_ARRAY_BUFFER, vertex_count_ * sizeof(Vertex), vertices_.data(), GL_STATIC_DRAW);
-			glBindBuffer(GL_ARRAY_BUFFER, NULL);
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
 
 			// set VIO data
 			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib_handle_);
 			glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_count_ * sizeof(unsigned int), indices_.data(), GL_STATIC_DRAW);
-			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, NULL);
+			glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 		}
 
 		GLuint get_free_input_location() override

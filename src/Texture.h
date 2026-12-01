@@ -9,7 +9,7 @@ namespace dodo
 	class texture
 	{
 	private:
-		GLuint handle_ = NULL;
+		GLuint handle_ = 0;
 		GLenum target_;
 		size_t width_ = 0;
 		size_t height_ = 0;

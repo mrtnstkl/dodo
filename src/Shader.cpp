@@ -13,7 +13,7 @@ static GLenum shader_type_to_gl_enum(const dodo::shader::shader_type st)
 	case dodo::shader::vertex_shader: return GL_VERTEX_SHADER;
 	case dodo::shader::geometry_shader: return GL_GEOMETRY_SHADER;
 	case dodo::shader::fragment_shader: return GL_FRAGMENT_SHADER;
-	default: return NULL;
+	default: return 0;
 	}
 }
 
@@ -89,7 +89,7 @@ dodo::shader::shader::shader(shader&& other) noexcept
 	ready_(other.ready_),
 	handle_(other.handle_)
 {
-	other.handle_ = NULL;
+	other.handle_ = 0;
 }
 
 
@@ -133,7 +133,7 @@ bool dodo::shader::shader::compile(bool read_file)
 		error_str_ = std::string(log, log_length);
 
 		glDeleteShader(handle_);
-		handle_ = NULL;
+		handle_ = 0;
 		ready_ = false;
 		return false;
 	}
@@ -147,10 +147,10 @@ void dodo::shader::shader::destroy()
 {
 	ready_ = false;
 
-	if (handle_ != NULL)
+	if (handle_ != 0)
 	{
 		glDeleteShader(handle_);
-		handle_ = NULL;
+		handle_ = 0;
 	}
 }
 
@@ -176,7 +176,7 @@ GLuint dodo::shader::shader::compile_shader(const shader_type shader_type, const
 		if (compile_status == GL_FALSE)
 		{
 			glDeleteShader(shader_id);
-			return NULL;
+			return 0;
 		}
 	}
 
@@ -270,7 +270,7 @@ dodo::shader::shader_program::shader_program(shader_program&& other) noexcept
 	  ready_(other.ready_),
 	  handle_(other.handle_)
 {
-	other.handle_ = NULL;
+	other.handle_ = 0;
 }
 
 dodo::shader::shader_program& dodo::shader::shader_program::operator=(const shader_program& other)
@@ -300,7 +300,7 @@ dodo::shader::shader_program& dodo::shader::shader_program::operator=(shader_pro
 	geometry_shader_ = std::move(other.geometry_shader_);
 	ready_ = other.ready_;
 	handle_ = other.handle_;
-	other.handle_ = NULL;
+	other.handle_ = 0;
 	return *this;
 }
 
@@ -430,7 +430,7 @@ bool dodo::shader::shader_program::compile(const bool compile_children)
 	handle_ = geometry_shader_ == nullptr
 		          ? create_shader_program(*vertex_shader_, *fragment_shader_)
 		          : create_shader_program(*vertex_shader_, *fragment_shader_, *geometry_shader_);
-	if (handle_ == NULL)
+	if (handle_ == 0)
 	{
 		// compilation failed
 		ready_ = false;
@@ -450,13 +450,13 @@ void dodo::shader::shader_program::destroy(const bool destroy_children)
 {
 	ready_ = false;
 
-	if (handle_ == NULL)
+	if (handle_ == 0)
 	{
 		return;
 	}
 
 	glDeleteProgram(handle_);
-	handle_ = NULL;
+	handle_ = 0;
 
 	if (destroy_children)
 	{
@@ -681,7 +681,7 @@ GLuint dodo::shader::shader_program::create_shader_program(const shader& vertex_
 	{
 		return create_shader_program(vertex_shader.handle(), fragment_shader.handle());
 	}
-	return NULL;
+	return 0;
 }
 
 GLuint dodo::shader::shader_program::create_shader_program(const shader& vertex_shader, const shader& fragment_shader, const shader& geometry_shader)
@@ -690,7 +690,7 @@ GLuint dodo::shader::shader_program::create_shader_program(const shader& vertex_
 	{
 		return create_shader_program(vertex_shader.handle(), fragment_shader.handle(), geometry_shader.handle());
 	}
-	return NULL;
+	return 0;
 }
 
 GLuint dodo::shader::shader_program::create_shader_program(const GLuint vertex_shader, const GLuint fragment_shader, const GLuint geometry_shader)
@@ -699,7 +699,7 @@ GLuint dodo::shader::shader_program::create_shader_program(const GLuint vertex_s
 
 	glAttachShader(shader_program, vertex_shader);
 	glAttachShader(shader_program, fragment_shader);
-	if (geometry_shader != NULL)
+	if (geometry_shader != 0)
 		glAttachShader(shader_program, geometry_shader);
 
 	glLinkProgram(shader_program);
@@ -710,7 +710,7 @@ GLuint dodo::shader::shader_program::create_shader_program(const GLuint vertex_s
 	if (validate_status != GL_TRUE)
 	{
 		glDeleteProgram(shader_program);
-		return NULL;
+		return 0;
 	}
 
 	return shader_program;

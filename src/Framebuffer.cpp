@@ -38,7 +38,7 @@ void dodo::framebuffer::renderbuffer::init()
 {
 	glBindRenderbuffer(GL_RENDERBUFFER, handle_);
 	glRenderbufferStorage(GL_RENDERBUFFER, format_, width_, height_);
-	glBindRenderbuffer(GL_RENDERBUFFER, NULL);
+	glBindRenderbuffer(GL_RENDERBUFFER, 0);
 }
 
 dodo::framebuffer::renderbuffer::renderbuffer(uint width, uint height, GLenum format) : format_(format), height_(height), width_(width)
@@ -53,7 +53,7 @@ dodo::framebuffer::renderbuffer::renderbuffer(renderbuffer&& other) noexcept
 	  height_(other.height_),
 	  width_(other.width_)
 {
-	other.handle_ = NULL;
+	other.handle_ = 0;
 }
 
 dodo::framebuffer::renderbuffer& dodo::framebuffer::renderbuffer::operator=(renderbuffer&& other) noexcept
@@ -65,7 +65,7 @@ dodo::framebuffer::renderbuffer& dodo::framebuffer::renderbuffer::operator=(rend
 	height_ = other.height_;
 	width_ = other.width_;
 
-	other.handle_ = NULL;
+	other.handle_ = 0;
 
 	return *this;
 }

@@ -163,7 +163,7 @@ namespace dodo
 			const shader_type shader_type_;
 
 			bool ready_ = false;
-			GLuint handle_ = NULL;
+			GLuint handle_ = 0;
 
 			std::string error_str_;
 
@@ -232,7 +232,7 @@ namespace dodo
 			 * \brief	Compiles an opengl shader.
 			 * \param shader_type		the shader type
 			 * \param source_code		the source code of the shader
-			 * \param delete_on_error	if true, the function will delete the created shader if compilation failed, and return NULL
+			 * \param delete_on_error	if true, the function will delete the created shader if compilation failed, and return 0
 			 * \return	the opengl shader handle
 			 */
 			static GLuint compile_shader(shader_type shader_type, const std::string& source_code, bool delete_on_error);
@@ -245,7 +245,7 @@ namespace dodo
 			std::shared_ptr<shader> geometry_shader_;
 
 			bool ready_ = false;
-			GLuint handle_ = NULL;
+			GLuint handle_ = 0;
 
 			uniform_locations uniform_locations_;
 			std::unordered_map<std::size_t, uniform_info> uniforms_;
@@ -443,7 +443,7 @@ namespace dodo
 			 * \param geometry_shader	the opengl handle of the geometry shader. this is optional
 			 * \return	the opengl handle of the shader program
 			 */
-			static GLuint create_shader_program(GLuint vertex_shader, GLuint fragment_shader, GLuint geometry_shader = NULL);
+			static GLuint create_shader_program(GLuint vertex_shader, GLuint fragment_shader, GLuint geometry_shader = 0);
 
 
 			// Sets the value of a float uniform using glUniform1f

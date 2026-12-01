@@ -26,9 +26,9 @@ void dodo::vertex_structs::vertex3_norm_uv::configure_vao(GLuint vao, GLuint vbo
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib);
 
 	// unbind VAO, then VBO
-	glBindVertexArray(NULL);
-	glBindBuffer(GL_ARRAY_BUFFER, NULL);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, NULL);
+	glBindVertexArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
 
 void dodo::vertex_structs::vertex3::configure_vao(GLuint vao, GLuint vbo, GLuint vib)
@@ -47,9 +47,9 @@ void dodo::vertex_structs::vertex3::configure_vao(GLuint vao, GLuint vbo, GLuint
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib);
 
 	// unbind VAO, then VBO
-	glBindVertexArray(NULL);
-	glBindBuffer(GL_ARRAY_BUFFER, NULL);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, NULL);
+	glBindVertexArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
 
 
@@ -131,10 +131,10 @@ dodo::mesh_base::mesh_base(const dodo::mesh_base& other)
 	// initialize buffers
 	// vertex buffer
 	glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
-	glBufferData(GL_ARRAY_BUFFER, vertex_buf_size, NULL, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, vertex_buf_size, nullptr, GL_STATIC_DRAW);
 	// index buffer
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib_handle_);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_buf_size, NULL, GL_STATIC_DRAW);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_buf_size, nullptr, GL_STATIC_DRAW);
 	// copy buffer data
 	// vertex buffer
 	glBindBuffer(GL_ARRAY_BUFFER, other.vbo_handle_);
@@ -145,8 +145,8 @@ dodo::mesh_base::mesh_base(const dodo::mesh_base& other)
 	glBindBuffer(GL_COPY_WRITE_BUFFER, vib_handle_);
 	glCopyBufferSubData(GL_ELEMENT_ARRAY_BUFFER, GL_COPY_WRITE_BUFFER, 0, 0, index_buf_size);
 	// unbind buffers
-	glBindBuffer(GL_ARRAY_BUFFER, NULL);
-	glBindBuffer(GL_COPY_WRITE_BUFFER, NULL);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindBuffer(GL_COPY_WRITE_BUFFER, 0);
 }
 
 dodo::mesh_base::mesh_base(mesh_base&& other) noexcept
@@ -157,9 +157,9 @@ dodo::mesh_base::mesh_base(mesh_base&& other) noexcept
 	vbo_handle_ = other.vbo_handle_;
 	vib_handle_ = other.vib_handle_;
 
-	other.vao_handle_ = NULL;
-	other.vbo_handle_ = NULL;
-	other.vib_handle_ = NULL;
+	other.vao_handle_ = 0;
+	other.vbo_handle_ = 0;
+	other.vib_handle_ = 0;
 }
 
 dodo::mesh_base& dodo::mesh_base::operator=(const mesh_base& other)
@@ -187,10 +187,10 @@ dodo::mesh_base& dodo::mesh_base::operator=(const mesh_base& other)
 	// initialize buffers
 	// vertex buffer
 	glBindBuffer(GL_ARRAY_BUFFER, vbo_handle_);
-	glBufferData(GL_ARRAY_BUFFER, vertex_buf_size, NULL, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, vertex_buf_size, nullptr, GL_STATIC_DRAW);
 	// index buffer
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib_handle_);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_buf_size, NULL, GL_STATIC_DRAW);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, index_buf_size, nullptr, GL_STATIC_DRAW);
 	// copy buffer data
 	// vertex buffer
 	glBindBuffer(GL_ARRAY_BUFFER, other.vbo_handle_);
@@ -201,8 +201,8 @@ dodo::mesh_base& dodo::mesh_base::operator=(const mesh_base& other)
 	glBindBuffer(GL_COPY_WRITE_BUFFER, vib_handle_);
 	glCopyBufferSubData(GL_ELEMENT_ARRAY_BUFFER, GL_COPY_WRITE_BUFFER, 0, 0, index_buf_size);
 	// unbind buffers
-	glBindBuffer(GL_ARRAY_BUFFER, NULL);
-	glBindBuffer(GL_COPY_WRITE_BUFFER, NULL);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindBuffer(GL_COPY_WRITE_BUFFER, 0);
 
 	return *this;
 }
@@ -216,9 +216,9 @@ dodo::mesh_base& dodo::mesh_base::operator=(mesh_base&& other) noexcept
 	vbo_handle_ = other.vbo_handle_;
 	vib_handle_ = other.vib_handle_;
 
-	other.vao_handle_ = NULL;
-	other.vbo_handle_ = NULL;
-	other.vib_handle_ = NULL;
+	other.vao_handle_ = 0;
+	other.vbo_handle_ = 0;
+	other.vib_handle_ = 0;
 
 	return *this;
 }
@@ -228,7 +228,7 @@ void dodo::mesh_base::draw(GLenum mode) const
 {
 	glBindVertexArray(vao_handle_);
 	glDrawElements(mode, index_count_, GL_UNSIGNED_INT, nullptr);
-	glBindVertexArray(NULL);
+	glBindVertexArray(0);
 }
 
 void dodo::mesh_base::draw_triangles() const
@@ -241,14 +241,14 @@ void dodo::mesh_base::draw_points() const
 {
 	glBindVertexArray(vao_handle_);
 	glDrawArrays(GL_POINTS, 0, vertex_count_);
-	glBindVertexArray(NULL);
+	glBindVertexArray(0);
 }
 
 void dodo::mesh_base::draw_instanced(int amount) const
 {
 	glBindVertexArray(vao_handle_);
 	glDrawElementsInstanced(GL_TRIANGLES, index_count_, GL_UNSIGNED_INT, nullptr, amount);
-	glBindVertexArray(NULL);
+	glBindVertexArray(0);
 }
 
 GLuint dodo::mesh_base::vao_handle() const
@@ -653,7 +653,7 @@ dodo::standard_mesh dodo::standard_mesh::from_obj_file(const char* path, const b
 				{
 					if (token3 == nullptr) // "1//3"
 					{
-						vt[i] = NULL;
+						vt[i] = 0;
 						vn[i] = std::atoi(token2);
 
 					}

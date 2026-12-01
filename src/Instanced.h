@@ -4,7 +4,6 @@
 #include <vector>
 #include "Dodo.h"
 #include "Mesh.h"
-#include "Model.h"
 
 typedef unsigned int uint;
 
@@ -45,7 +44,7 @@ namespace dodo::instanced
 					  "Type parameter must be derived from instanced_array_struct");
 
 	protected:
-		GLuint instance_vbo_handle_ = NULL;
+		GLuint instance_vbo_handle_ = 0;
 		std::vector<T> instance_array_;
 
 	public:
@@ -113,7 +112,7 @@ namespace dodo::instanced
 		instanced_mesh &operator=(instanced_mesh<V, I> &&other) noexcept;
 		~instanced_mesh() override = default;
 
-		void draw(GLenum ignored = NULL) const override;
+		void draw(GLenum ignored = 0) const override;
 		/**
 		 * \brief	Defines how many instances should be drawn.
 		 * \param amount	maximum amount of instances to draw (draw
@@ -138,7 +137,7 @@ namespace dodo::instanced
 	{
 		instance_vbo_handle_ = other.instance_vbo_handle_;
 		instance_array_ = std::move(other.instance_array_);
-		other.instance_vbo_handle_ = NULL;
+		other.instance_vbo_handle_ = 0;
 	}
 	template <typename T>
 	instanced_array<T> &instanced_array<T>::operator=(const instanced_array<T> &other)
@@ -151,13 +150,13 @@ namespace dodo::instanced
 	{
 		instance_vbo_handle_ = other.instance_vbo_handle_;
 		instance_array_ = std::move(other.instance_array_);
-		other.instance_vbo_handle_ = NULL;
+		other.instance_vbo_handle_ = 0;
 		return *this;
 	}
 	template <typename T>
 	instanced_array<T>::~instanced_array()
 	{
-		if (instance_vbo_handle_ != NULL)
+		if (instance_vbo_handle_ != 0)
 		{
 			glDeleteBuffers(1, &instance_vbo_handle_);
 		}
@@ -166,7 +165,7 @@ namespace dodo::instanced
 	template <typename T>
 	void instanced_array<T>::bind(mesh_base *mesh)
 	{
-		if (instance_vbo_handle_ != NULL)
+		if (instance_vbo_handle_ != 0)
 		{
 			return;
 		}
@@ -174,8 +173,8 @@ namespace dodo::instanced
 		glBindVertexArray(mesh->vao_handle());
 		glBindBuffer(GL_ARRAY_BUFFER, instance_vbo_handle_);
 		T::bind(mesh->get_free_input_location());
-		glBindBuffer(GL_ARRAY_BUFFER, NULL);
-		glBindVertexArray(NULL);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+		glBindVertexArray(0);
 	}
 
 	template <typename T>
@@ -195,7 +194,7 @@ namespace dodo::instanced
 	{
 		glBindBuffer(GL_ARRAY_BUFFER, instance_vbo_handle_);
 		glBufferData(GL_ARRAY_BUFFER, sizeof(T) * instance_array_.size(), instance_array_.data(), GL_STATIC_DRAW);
-		glBindBuffer(GL_ARRAY_BUFFER, NULL);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
 	}
 
 	template <typename T>
@@ -282,7 +281,8 @@ namespace dodo::instanced
 
 
 // =============================== DEPRECATED ===============================
-
+#ifdef DODO_DEPRECATE_INSTANCED_MODEL
+#include "Model.h"
 namespace dodo::instanced
 {
 
@@ -293,7 +293,7 @@ namespace dodo::instanced
 		static_assert(std::is_base_of_v<array_structs::instanced_array_struct, T>,
 			"Type parameter must be derived from instanced_array_struct");
 
-		GLuint instance_vbo_handle_ = NULL;
+		GLuint instance_vbo_handle_ = 0;
 
 		std::vector<T> instance_array_;
 
@@ -370,7 +370,7 @@ namespace dodo::instanced
 	template <typename T>
 	void instanced_model<T>::init()
 	{
-		if (instance_vbo_handle_ != NULL)
+		if (instance_vbo_handle_ != 0)
 		{
 			return;
 		}
@@ -378,8 +378,8 @@ namespace dodo::instanced
 		glBindVertexArray(model::mesh_->vao_handle());
 		glBindBuffer(GL_ARRAY_BUFFER, instance_vbo_handle_);
 		T::bind(model::mesh_->get_free_input_location());
-		glBindBuffer(GL_ARRAY_BUFFER, NULL);
-		glBindVertexArray(NULL);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
+		glBindVertexArray(0);
 	}
 
 	template <typename T>
@@ -403,7 +403,7 @@ namespace dodo::instanced
 		: model(std::move(other)), instance_vbo_handle_(other.instance_vbo_handle_),
 		  instance_array_(std::move(other.instance_array_)), draw_amount_(other.draw_amount_)
 	{
-		other.instance_vbo_handle_ = NULL;
+		other.instance_vbo_handle_ = 0;
 	}
 
 	template <typename T>
@@ -426,7 +426,7 @@ namespace dodo::instanced
 			return *this;
 		model::operator =(std::move(other));
 		instance_vbo_handle_ = other.instance_vbo_handle_;
-		other.instance_vbo_handle_ = NULL;
+		other.instance_vbo_handle_ = 0;
 		instance_array_ = std::move(other.instance_array_);
 		draw_amount_ = other.draw_amount_;
 		return *this;
@@ -462,7 +462,7 @@ namespace dodo::instanced
 	{
 		glBindBuffer(GL_ARRAY_BUFFER, instance_vbo_handle_);
 		glBufferData(GL_ARRAY_BUFFER, sizeof(T) * instance_array_.size(), instance_array_.data(), GL_STATIC_DRAW);
-		glBindBuffer(GL_ARRAY_BUFFER, NULL);
+		glBindBuffer(GL_ARRAY_BUFFER, 0);
 	}
 
 	template <typename T>
@@ -489,5 +489,5 @@ namespace dodo::instanced
 		return instance_array_.end();
 	}
 
-
 }
+#endif // DODO_DEPRECATE_INSTANCED_MODEL

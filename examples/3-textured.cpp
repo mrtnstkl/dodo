@@ -89,7 +89,7 @@ void application::update()
 	renderer->render_model(*sphere, *shader);
 	// we can use next_call to override render flags for the next draw call without affecting the general render state
 	// here we explicitly disable wireframe when rendering the skybox
-	renderer->next_call(NULL, dodo::renderer::render_flags::wireframe);
+	renderer->next_call(dodo::renderer::render_flags::none, dodo::renderer::render_flags::wireframe);
 	renderer->render_skybox(*skybox, *skybox_shader);
 }
 

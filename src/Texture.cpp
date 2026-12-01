@@ -14,7 +14,7 @@ dodo::texture::~texture()
 dodo::texture::texture(texture&& other) noexcept
 	: handle_(other.handle_), target_(other.target_)
 {
-	other.handle_ = NULL;
+	other.handle_ = 0;
 }
 
 dodo::texture& dodo::texture::operator=(texture&& other) noexcept
@@ -23,7 +23,7 @@ dodo::texture& dodo::texture::operator=(texture&& other) noexcept
 		return *this;
 	handle_ = other.handle_;
 	target_ = other.target_;
-	other.handle_ = NULL;
+	other.handle_ = 0;
 	return *this;
 }
 
@@ -70,7 +70,7 @@ dodo::texture dodo::texture::create_tex_image_2d(GLenum target, GLenum internal_
 	glTexImage2D(target, 0, internal_format, width, height, 0, format, type, data);
 	glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 	glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	glBindTexture(target, NULL);
+	glBindTexture(target, 0);
 	return texture;
 }
 
@@ -127,7 +127,7 @@ dodo::texture dodo::texture::from_image_file(const char* path, bool flip_vertica
 
 	stbi_image_free(data);
 
-	glBindTexture(texture.target_, NULL);
+	glBindTexture(texture.target_, 0);
 
 	return texture;
 }
@@ -177,7 +177,7 @@ dodo::texture dodo::texture::cubemap_from_image_files(const char* path_pos_x, co
 
 	glGenerateMipmap(cube_map.target_);
 
-	glBindTexture(cube_map.target_, NULL);
+	glBindTexture(cube_map.target_, 0);
 
 	return cube_map;
 }

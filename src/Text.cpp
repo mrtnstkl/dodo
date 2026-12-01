@@ -152,9 +152,9 @@ void dodo::text_block::billboard_vertex::configure_vao(GLuint vao, GLuint vbo, G
 	// bind index buffer
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, vib);
 	// unbind VAO, VBO
-	glBindVertexArray(NULL);
-	glBindBuffer(GL_ARRAY_BUFFER, NULL);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, NULL);
+	glBindVertexArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
 
 void dodo::text_block::character_instance::bind(GLuint starting_index)

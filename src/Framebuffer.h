@@ -13,7 +13,7 @@ namespace dodo::framebuffer
 
 	class renderbuffer
 	{
-		GLuint handle_ = NULL;
+		GLuint handle_;
 		GLenum format_;
 
 		uint height_;
@@ -209,7 +209,7 @@ namespace dodo::framebuffer
 			glFramebufferRenderbuffer(GL_FRAMEBUFFER, depth_attachment, GL_RENDERBUFFER, depth_->handle());
 
 
-		glBindFramebuffer(GL_FRAMEBUFFER, NULL);
+		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	}
 
 	template <typename C, typename D>
@@ -224,7 +224,7 @@ namespace dodo::framebuffer
 		  color_(std::move(other.color_)),
 		  depth_(std::move(other.depth_))
 	{
-		other.framebuffer_handle_ = NULL;
+		other.framebuffer_handle_ = 0;
 	}
 
 	template <typename C, typename D>
@@ -243,7 +243,7 @@ namespace dodo::framebuffer
 		color_ = std::move(other.color_);
 		depth_ = std::move(other.depth_);
 
-		other.framebuffer_handle_ = NULL;
+		other.framebuffer_handle_ = 0;
 
 		return *this;
 	}
