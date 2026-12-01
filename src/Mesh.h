@@ -8,6 +8,7 @@
 
 namespace dodo
 {
+	#pragma pack(push, 1)
 	namespace vertex_structs
 	{
 		template <typename T>
@@ -34,6 +35,7 @@ namespace dodo
 			static constexpr GLuint first_free_input_location = 1;
 		};
 	}
+	#pragma pack(pop)
 
 	class mesh_base
 	{
