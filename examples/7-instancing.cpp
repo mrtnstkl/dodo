@@ -213,8 +213,8 @@ void application::on_cursor_pos(GLFWwindow* window, double x_pos, double y_pos)
 	if (mouse.pressed)
 	{
 		const float rotate_angle = -0.005f;
-		camera->yaw(rotate_angle * static_cast<float>(mouse.x - x_pos));
-		camera->pitch(rotate_angle * -static_cast<float>(mouse.y - y_pos));
+		camera->set_yaw(camera->yaw() + rotate_angle * static_cast<float>(mouse.x - x_pos));
+		camera->set_pitch(camera->pitch() + rotate_angle * -static_cast<float>(mouse.y - y_pos));
 		mouse.x = x_pos;
 		mouse.y = y_pos;
 	}

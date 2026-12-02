@@ -20,6 +20,7 @@
 #include <Mesh.h>
 #include <DefaultShaders.h>
 #include <Framebuffer.h>
+#include "Material.h"
 
 #define ASSET_PATH "examples/"
 
@@ -64,7 +65,8 @@ void application::scene_init()
 	renderer->set_camera(camera);
 
 	// create a framebuffer with a color texture attachment and no depth attachment
-	plane_buffer = new dodo::framebuffer::framebuffer<dodo::texture>(800, 800);
+	plane_buffer = new dodo::framebuffer::framebuffer<dodo::texture>(
+			dodo::framebuffer::get_default().width(), dodo::framebuffer::get_default().height());
 
 	// create a plane whose texture is the color attachment of the framebuffer
 	auto plane_material = dodo::materials::standard();
@@ -147,8 +149,8 @@ void application::on_cursor_pos(GLFWwindow* window, double x_pos, double y_pos)
 	if (mouse.pressed)
 	{
 		const float rotate_angle = -0.005f;
-		camera->yaw(rotate_angle * static_cast<float>(mouse.x - x_pos));
-		camera->pitch(rotate_angle * -static_cast<float>(mouse.y - y_pos));
+		camera->set_yaw(camera->yaw() + rotate_angle * static_cast<float>(mouse.x - x_pos));
+		camera->set_pitch(camera->pitch() + rotate_angle * -static_cast<float>(mouse.y - y_pos));
 		mouse.x = x_pos;
 		mouse.y = y_pos;
 	}
