@@ -1,6 +1,7 @@
 #include "Renderer.h"
 #include <iostream>
 #include <memory>
+#include "DefaultShaders.h"
 #include "Framebuffer.h"
 #include "Light.h"
 #include "Shader.h"
@@ -59,6 +60,7 @@ dodo::renderer::renderer()
 		dodo::standard_mesh::generate_2d_rect(2, 2) // utilities_.render_quad
 	}
 {
+	// text shader
 	shaders_.text = std::make_unique<shader::shader_program>(
 		std::make_shared<shader::shader>(shader::vertex_shader, text_block::shader_source_vertex, shader::source_code),
 		std::make_shared<shader::shader>(shader::fragment_shader, text_block::shader_source_fragment,
@@ -69,9 +71,19 @@ dodo::renderer::renderer()
 		std::cerr << "Failed to compile text shader: " << shaders_.text->error_msg() << std::endl;
 		throw std::runtime_error("Failed to compile text shader");
 	}
-	else
+	// textured_mesh shader
+	shaders_.textured_mesh = std::unique_ptr<shader::shader_program>(default_shaders::textured_mesh());
+	if (!shaders_.textured_mesh->ready())
 	{
-		shaders_.text->print_debug_info(std::cout);
+		std::cerr << "Failed to compile textured_mesh shader: " << shaders_.textured_mesh->error_msg() << std::endl;
+		throw std::runtime_error("Failed to compile textured_mesh shader");
+	}
+	// skybox shader
+	shaders_.skybox = std::unique_ptr<shader::shader_program>(default_shaders::skybox());
+	if (!shaders_.skybox->ready())
+	{
+		std::cerr << "Failed to compile skybox shader: " << shaders_.skybox->error_msg() << std::endl;
+		throw std::runtime_error("Failed to compile skybox shader");
 	}
 
 	glGenSamplers(1, &nearest_texture_sampler);
@@ -326,6 +338,11 @@ void dodo::renderer::render_skybox(const texture& cube_map, const shader::shader
 	temp_negative_flags_ = 0;
 }
 
+void dodo::renderer::render_skybox(const texture& cube_map)
+{
+	render_skybox(cube_map, *shaders_.skybox);
+}
+
 void dodo::renderer::render_texture(const texture& texture, const shader::shader_program& shader)
 {
 	const render_flag_mask flags = (general_flags_ | temp_positive_flags_) & ~temp_negative_flags_;
@@ -341,6 +358,11 @@ void dodo::renderer::render_texture(const texture& texture, const shader::shader
 
 	temp_positive_flags_ = 0;
 	temp_negative_flags_ = 0;
+}
+
+void dodo::renderer::render_texture(const texture& texture)
+{
+	render_texture(texture, *shaders_.textured_mesh);
 }
 
 void dodo::renderer::render_text(text_block &text, glm::vec2 pos, float scale, glm::vec3 color)

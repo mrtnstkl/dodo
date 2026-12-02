@@ -22,7 +22,6 @@ class application : public dodo::application
 	dodo::renderer* renderer = nullptr;
 
 	dodo::shader::shader_program* shader;
-	dodo::shader::shader_program* skybox_shader;
 
 	std::shared_ptr<dodo::perspective_camera> camera;
 	std::shared_ptr<dodo::arcball_camera_controller> camera_controller;
@@ -58,7 +57,6 @@ void application::scene_init()
 
 	// read the phong shader from disk and compile it
 	shader = new dodo::shader::shader_program(ASSET_PATH "shaders/phong.vert", ASSET_PATH "shaders/phong_reflective.frag");
-	skybox_shader = dodo::default_shaders::skybox();
 
 	skybox = std::make_shared<dodo::texture>(dodo::texture::cubemap_from_image_files(
 		ASSET_PATH "textures/cubemaps/posX.png", ASSET_PATH "textures/cubemaps/posY.png", ASSET_PATH "textures/cubemaps/posZ.png",
@@ -92,7 +90,6 @@ void application::scene_destroy()
 {
 	delete renderer;
 	delete shader;
-	delete skybox_shader;
 	delete sphere;
 }
 
@@ -101,7 +98,7 @@ void application::update()
 	renderer->clear();
 	renderer->render_model(*sphere, *shader);
 	sphere->rotate({0, .003, 0});
-	renderer->render_skybox(*skybox, *skybox_shader);
+	renderer->render_skybox(*skybox);
 }
 
 void application::on_cursor_pos(GLFWwindow* window, double x_pos, double y_pos)

@@ -29,7 +29,6 @@ class application : public dodo::application
 {
 	dodo::renderer* renderer = nullptr;
 	dodo::shader::shader_program* shader;
-	dodo::shader::shader_program* skybox_shader;
 	std::shared_ptr<dodo::perspective_camera> camera;
 	dodo::model* plane;
 	dodo::model* sphere;
@@ -57,7 +56,6 @@ void application::scene_init()
 	renderer = new dodo::renderer;
 
 	shader = dodo::default_shaders::textured_mesh();
-	skybox_shader = dodo::default_shaders::skybox();
 
 	camera = std::make_shared<dodo::perspective_camera>();
 	camera->set_position({-1.617142f, 2.48f, 2.136936f});
@@ -92,7 +90,6 @@ void application::scene_destroy()
 {
 	delete renderer;
 	delete shader;
-	delete skybox_shader;
 	delete plane;
 	delete sphere;
 	delete plane_buffer;
@@ -134,7 +131,7 @@ void application::update()
 	renderer->render_model(*plane, *shader);
 	renderer->render_model(*sphere, *shader);
 	sphere->rotate({.01f, .02f, .01f});
-	renderer->render_skybox(*skybox, *skybox_shader);
+	renderer->render_skybox(*skybox);
 
 	// copy the contents of the default framebuffer which we just rendered to the framebuffer of the plane
 	dodo::framebuffer::get_default().blit_to(*plane_buffer);

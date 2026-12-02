@@ -28,7 +28,6 @@ class application : public dodo::application
 {
 	dodo::renderer* renderer = nullptr;
 	dodo::shader::shader_program* shader;
-	dodo::shader::shader_program* skybox_shader;
 	std::shared_ptr<dodo::perspective_camera> camera;
 	std::shared_ptr<dodo::arcball_camera_controller> camera_controller;
 	dodo::model* sphere;
@@ -55,7 +54,6 @@ void application::scene_init()
 	renderer = new dodo::renderer;
 
 	shader = dodo::default_shaders::textured_mesh();
-	skybox_shader = dodo::default_shaders::skybox();
 
 	camera = std::make_shared<dodo::perspective_camera>();
 	camera_controller = std::make_shared<dodo::arcball_camera_controller>(camera);
@@ -79,7 +77,6 @@ void application::scene_destroy()
 {
 	delete renderer;
 	delete shader;
-	delete skybox_shader;
 	delete sphere;
 }
 
@@ -90,7 +87,7 @@ void application::update()
 	// we can use next_call to override render flags for the next draw call without affecting the general render state
 	// here we explicitly disable wireframe when rendering the skybox
 	renderer->next_call(dodo::renderer::render_flags::none, dodo::renderer::render_flags::wireframe);
-	renderer->render_skybox(*skybox, *skybox_shader);
+	renderer->render_skybox(*skybox);
 }
 
 void application::on_key(GLFWwindow* window, int key, int scan_code, int action, int mods)

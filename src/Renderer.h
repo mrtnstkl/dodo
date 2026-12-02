@@ -54,6 +54,8 @@ namespace dodo
 		struct
 		{
 			std::unique_ptr<shader::shader_program> text;
+			std::unique_ptr<shader::shader_program> textured_mesh;
+			std::unique_ptr<shader::shader_program> skybox;
 		} shaders_;
 
 		virtual void apply_render_flags(render_flag_mask flag_mask);
@@ -92,12 +94,16 @@ namespace dodo
 		 */
 		void render_skybox(const texture& cube_map, const shader::shader_program& shader);
 
+		void render_skybox(const texture& cube_map);
+
 		/**
 		 * \brief	Renders a texture to a 2x2 rect (-1 to 1 x&y). Can be useful for post-processing.
 		 * \param texture	the texture to be rendered
 		 * \param shader	the shader to be used for rendering
 		 */
 		void render_texture(const texture& texture, const shader::shader_program& shader);
+
+		void render_texture(const texture& texture);
 
 		/**
 		 * \brief	Renders a text block.
