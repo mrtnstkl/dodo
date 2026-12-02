@@ -2,6 +2,9 @@
 
 #include <memory>
 #include "Entity.h"
+#include "glm/ext/matrix_float4x4.hpp"
+#include "glm/ext/vector_float3.hpp"
+
 
 namespace dodo
 {

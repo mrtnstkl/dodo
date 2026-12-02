@@ -1,6 +1,10 @@
 ﻿#include "Camera.h"
 #include <algorithm>
+#include "glm/ext/matrix_clip_space.hpp"
+#include "glm/ext/matrix_transform.hpp"
 #include "glm/fwd.hpp"
+#include "glm/gtc/constants.hpp"
+#include "glm/trigonometric.hpp"
 
 
 dodo::arcball_camera_controller::arcball_camera_controller(std::shared_ptr<dodo::camera> base)

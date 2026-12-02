@@ -1,6 +1,7 @@
 #pragma once
 
-#include "Dodo.h"
+
+#include "glm/ext/vector_float3.hpp"
 
 namespace dodo
 {
