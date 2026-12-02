@@ -470,8 +470,18 @@ dodo::renderer::render_flag_mask dodo::renderer::flags() const
 
 void dodo::renderer::next_call(render_flag_mask positive_flags, render_flag_mask negative_flags)
 {
-	temp_positive_flags_ = positive_flags;
-	temp_negative_flags_ = negative_flags;
+	temp_positive_flags_ |= positive_flags;
+	temp_negative_flags_ |= negative_flags;
+}
+
+void dodo::renderer::next_call_enable(render_flag_mask flags)
+{
+	temp_positive_flags_ |= flags;
+}
+
+void dodo::renderer::next_call_disable(render_flag_mask flags)
+{
+	temp_negative_flags_ |= flags;
 }
 
 glm::vec4 dodo::renderer::clear_color() const

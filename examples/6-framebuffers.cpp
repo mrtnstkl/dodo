@@ -129,7 +129,7 @@ void application::update()
 	renderer->clear();
 
 	// disable backface culling for the plane so that we can see it from both sides
-	renderer->next_call(dodo::renderer::render_flags::none, dodo::renderer::render_flags::backface_culling);
+	renderer->next_call_disable(dodo::renderer::render_flags::backface_culling);
 	renderer->render_model(*plane, *shader);
 	renderer->render_model(*sphere, *shader);
 	sphere->rotate({.01f, .02f, .01f});

@@ -184,7 +184,19 @@ namespace dodo
 		 * \param positive_flags	flags that will be enabled for the next call
 		 * \param negative_flags	flags that will be disabled for the next call
 		 */
-		void next_call(render_flag_mask positive_flags, render_flag_mask negative_flags = 0);
+		void next_call(render_flag_mask positive_flags, render_flag_mask negative_flags);
+
+		/**
+		 * \brief	Enables certain flags for the next render call.
+		 * \param flags	flags that will be enabled for the next call
+		 */
+		void next_call_enable(render_flag_mask flags);
+
+		/**
+		 * \brief	Disables certain flags for the next render call.
+		 * \param flags	flags that will be disabled for the next call
+		 */
+		void next_call_disable(render_flag_mask flags);
 
 		// was renamed to 'next_call'
 		[[deprecated]] void set_temporary_flags(render_flag_mask positive_flags, render_flag_mask negative_flags = 0) = delete;
